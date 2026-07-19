@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictamen Clínico: Terapia de Festejo 2026</title>
+    <style>
+        :root {
+            --color-papel: #f2ebd4; 
+            --color-boca-azul: #002d72;
+            --color-boca-oro: #fcb316;
+            --color-fondo: #121212;
+            --color-texto: #1a1a1a;
+            --font-clinica: 'Courier New', Courier, monospace;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--color-fondo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-clinica);
+            color: var(--color-texto);
+        }
+
+        .ficha-clinica {
+            background-color: var(--color-papel);
+            width: 95vw;
+            height: 90vh;
+            max-width: 1000px; 
+            max-height: 800px;
+            padding: 25px;
+            border: 3px solid #333;
+            box-shadow: 12px 12px 0px #000;
+            border-radius: 4px;
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ficha-clinica::before {
+            content: "DICTAMEN CLÍNICO // CONFIDENCIAL";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 10px;
+            color: #777;
+            letter-spacing: 2px;
+        }
+
+        .header-expediente {
+            text-align: center;
+            border-bottom: 4px double #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+
+        .header-expediente h1 {
+            font-size: 20px;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .escena-consultorio {
+            width: 100%;
+            height: 50vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid #333;
+            background-color: #eaeaea; 
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.1);
+            padding: 10px 15px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+
+        .columna-lacan {
+            width: 24%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .columna-freud {
+            width: 30%; 
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .escena-consultorio img {
+            max-height: 88%;
+            max-width: 100%;
+            object-fit: contain;
+            vertical-align: bottom;
+            border: 1px solid #bbb; 
+            background: #fff;
+            box-shadow: 3px 3px 6px rgba(0,0,0,0.15);
+        }
+
+        .columna-freud img {
+            max-height: 96%;
+            transform: scale(1.02);
+            transform-origin: bottom center;
+        }
+
+        .nombre-sello {
+            font-size: 11px;
+            font-weight: bold;
+            background: #333;
+            color: #fff;
+            padding: 2px 6px;
+            margin-top: 8px;
+            border-radius: 2px;
+            text-transform: uppercase;
+            z-index: 5;
+        }
+
+        .columna-centro {
+            width: 42%;
+            height: 92%;
+            background: #ffffff;
+            border: 2px solid #333;
+            border-radius: 6px;
+            padding: 15px;
+            box-sizing: border-box;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow-y: auto;
+        }
+
+        .dictamen-texto {
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        .dictamen-texto::after {
+            content: "|";
+            animation: parpadeo 0.6s infinite;
+        }
+        
+        .tipeo-completo::after {
+            content: "" !important;
+        }
+
+        @keyframes parpadeo {
+            50% { opacity: 0; }
+        }
+
+        .seccion-interaccion {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .fase {
+            display: none;
+            width: 100%;
+        }
+
+        .fase.activa {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pregunta-confirmacion {
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            min-height: 48px;
+        }
+
+        select {
+            width: 100%;
+            max-width: 500px;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px dashed #444;
+            font-family: var(--font-clinica);
+            font-size: 16px;
+            outline: none;
+            color: #000;
+            margin-bottom: 15px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .select-visible {
+            opacity: 1;
+        }
+
+        .btn-analizar {
+            background-color: var(--color-boca-azul);
+            color: #fff;
+            border: 2px solid var(--color-boca-oro);
+            padding: 12px 24px;
+            font-family: var(--font-clinica);
+            font-size: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        #btn-inicio {
+            opacity: 1 !important;
+        }
+
+        .btn-visible {
+            opacity: 1;
+        }
+
+        .btn-analizar:hover {
+            box-shadow: 4px 4px 0px var(--color-boca-oro);
+        }
+
+        .sello-aprobado {
+            color: #cc0000;
+            border: 4px solid #cc0000;
+            display: inline-block;
+            padding: 8px 20px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            margin: 15px 0;
+            text-transform: uppercase;
+            font-size: 20px;
+            letter-spacing: 2px;
+        }
+
+        .pie-pagina {
+            margin-top: auto;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 10px;
+            color: #888;
+            border-top: 1px dashed #bbb;
+        }
+
+        @media (max-width: 700px) {
+            .ficha-clinica { height: 95vh; width: 95vw; padding: 15px; }
+            .escena-consultorio { height: 40vh; }
+            .columna-lacan { width: 28%; }
+            .columna-freud { width: 34%; }
+            .columna-centro { width: 38%; }
+            .dictamen-texto { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ficha-clinica">
+    <div class="header-expediente">
+        <h1>EXPEDIENTE DE ADMISIÓN PSICOLÓGICA</h1>
+        <small>Estudio Clínico sobre la Pulsión del Festejo (Licenciatura 2026)</small>
+    </div>
+
+    <div class="escena-consultorio">
+        <div class="columna-lacan">
+            <img src="lacan_boca.jpg" alt="Jacques Lacan">
+            <div class="nombre-sello">J. Lacan</div>
+        </div>
+        
+        <div class="columna-centro">
+            <p class="dictamen-texto" id="texto-clinico">⚠️ EXPEDIENTE CERRADO. Pulse el botón de abajo para iniciar la lectura del dictamen.</p>
+        </div>
+
+        <div class="columna-freud">
+            <img src="freud_boca.jpg" alt="Sigmund Freud">
+            <div class="nombre-sello">S. Freud</div>
+        </div>
+    </div>
+
+    <div class="seccion-interaccion">
+        <div class="fase activa" id="fase-0">
+            <button id="btn-inicio" class="btn-analizar" onclick="desbloquearYComenzar()">Abrir Expediente Clínico 📁</button>
+        </div>
+
+        <div class="fase" id="fase-1">
+            <p style="font-size: 13px; font-weight: bold; text-align: center; margin: 0 0 10px 0;">Escuchando el veredicto del analista...</p>
+            <button id="btn-fase1" class="btn-analizar" onclick="pasarAConfirmacion()">Confirmar Asistencia ></button>
+        </div>
+
+        <div class="fase" id="fase-2">
+            <label class="pregunta-confirmacion dictamen-texto" id="texto-pregunta"></label>
+            <select id="input-asiste">
+                <option value="si">Sí, acepto la transferencia y voy de cabeza</option>
+                <option value="no">No, elijo reprimir el deseo y quedarme en casa</option>
+            </select>
+            <button id="btn-fase2" class="btn-analizar" onclick="mostrarDiagnostico()">Terminar Sesión ></button>
+        </div>
+
+        <div class="fase" id="fase-final">
+            <div style="text-align: center; border: 3px dashed #333; padding: 20px; background: #fff; border-radius: 4px; width: 100%;">
+                <h2>DIAGNÓSTICO EMITIDO</h2>
+                <div class="sello-aprobado" id="sello-resultado">ALTA MEDICA</div>
+                <hr style="border:0; border-top: 1px dashed #333; margin: 15px 0;">
+                <div id="texto-final" style="line-height: 1.6; font-size: 14px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pie-pagina">
+        HOSPITAL INTERACTIVO DE ASISTENCIA FESTIVA - LIC. EN PSICOLOGÍA 2026
+    </div>
+</div>
+
+<script>
+    // =======================================================
+    // REEMPLAZÁ ESTA LÍNEA CON TU ENLACE DE GRUPO REAL:
+    // =======================================================
+    const LINK_WHATSAPP = "https://chat.whatsapp.com/F3r3usHYT5B5bpiCrgQEcp"; 
+
+    // Texto oficial mecanografiado con dirección e información de pizzas
+    const textoInforme = "[INFORME DE ADMISIÓN]\n\nHemos identificado una neurosis colectiva severa en su entorno: el deseo reprimido de celebrar mi título de Psicólogo.\n\nDATOS DE LA SESIÓN:\n📅 Viernes 24/07 - A partir de las 22:00 hs.\n📍 El Timbo 2355, Ciudad Evita\n🍕 Comida: Pizza/Empanadas\n 🍾Bebida: Traigan Chupi.";
+    const textoPreguntaLacan = "Lacan se acomoda el moño y dictamina:\n'El deseo no se reprime, se actúa. ¿Usted, como sujeto deseante, confirma su asistencia a la sesión colectiva?'";
+
+    let audioCtx = null;
+
+    function iniciarAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+
+    function sonarTecla() {
+        if (!audioCtx) return;
+        
+        let osc = audioCtx.createOscillator();
+        let gain = audioCtx.createGain();
+        
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(90 + Math.random() * 30, audioCtx.currentTime);
+        
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.03);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.03);
+    }
+
+    function escribirTexto(elementoId, texto, velocidad, callback) {
+        let i = 0;
+        const elemento = document.getElementById(elementoId);
+        elemento.classList.remove('tipeo-completo');
+        elemento.innerHTML = "";
+        
+        function clasificar() {
+            if (i < texto.length) {
+                elemento.innerHTML += texto.charAt(i);
+                sonarTecla();
+                i++;
+                setTimeout(clasificar, velocidad);
+            } else {
+                elemento.classList.add('tipeo-completo');
+                if (callback) callback();
+            }
+        }
+        clasificar();
+    }
+
+    function desbloquearYComenzar() {
+        iniciarAudio();
+        
+        document.getElementById('fase-0').classList.remove('activa');
+        document.getElementById('fase-1').classList.add('activa');
+
+        escribirTexto('texto-clinico', textoInforme, 40, () => {
+            document.getElementById('btn-fase1').classList.add('btn-visible');
+        });
+    }
+
+    function pasarAConfirmacion() {
+        document.getElementById('fase-1').classList.remove('activa');
+        document.getElementById('fase-2').classList.add('activa');
+        
+        escribirTexto('texto-pregunta', textoPreguntaLacan, 40, () => {
+            document.getElementById('input-asiste').classList.add('select-visible');
+            document.getElementById('btn-fase2').classList.add('btn-visible');
+        });
+    }
+
+    function mostrarDiagnostico() {
+        const asiste = document.getElementById('input-asiste').value;
+        document.querySelector('.escena-consultorio').style.display = 'none';
+        
+        const txtFinal = document.getElementById('texto-final');
+        const sello = document.getElementById('sello-resultado');
+
+        if(asiste === 'si') {
+            sello.innerText = "ALTA MÉDICA";
+            sello.style.color = "#cc0000";
+            sello.style.borderColor = "#cc0000";
+            txtFinal.innerHTML = "<p><strong>Tratamiento Indicado:</strong> Festejo Obligatorio mediante catarsis colectiva.<br><br><b>¡Felicitaciones!</b> El deseo venció a la represión. La sesión continúa en el grupo oficial de WhatsApp para definir detalles logísticos:<br><br><button onclick='window.location.href=\"" + LINK_WHATSAPP + "\"' style='background-color:#25D366; color:white; font-family:var(--font-clinica); padding:12px 24px; border-radius:50px; font-size:15px; cursor:pointer; border:none; box-shadow:0 4px 6px rgba(0,0,0,0.2); font-weight:bold; text-transform:uppercase;'>Unirse al Grupo Oficial</button></p>";
+        } else {
+            sello.innerText = "NEUROSIS DEFENSIVA";
+            sello.style.color = "#555";
+            sello.style.borderColor = "#555";
+            txtFinal.innerHTML = "<p>Usted ha decidido reprimir la diversión. El inconsciente se lo demandará en forma de molestos síntomas cotidianos.<br><br><button onclick='location.reload()' style='font-family:var(--font-clinica); padding:10px 20px; cursor:pointer;'>Vencer la Represión (Reintentar)</button></p>";
+        }
+
+        document.getElementById('fase-2').classList.remove('activa');
+        document.getElementById('fase-final').classList.add('activa');
+    }
+</script>
+
+</body>
+</html>
